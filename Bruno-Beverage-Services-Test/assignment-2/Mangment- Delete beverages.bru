@@ -1,0 +1,11 @@
+meta {
+  name: Mangment: Delete beverages
+  type: http
+  seq: 5
+}
+
+delete {
+  url: http://localhost:8090/v1/beverages/bottles/17
+  body: json
+  auth: inherit
+}

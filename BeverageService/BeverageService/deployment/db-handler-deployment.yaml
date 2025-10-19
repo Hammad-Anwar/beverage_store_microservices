@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db-handler-deployment
+  namespace: beverage-namespace
+  labels:
+    app: db-handler-deployment
+    role: db-handler-mongo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: db-handler-deployment
+  template:
+    metadata:
+      labels:
+        app: db-handler-deployment
+    spec:
+      containers:
+        - image: db-handler:latest
+          name: db-handler
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 9999
+              protocol: TCP
+      restartPolicy: Always

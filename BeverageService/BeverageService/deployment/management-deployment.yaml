@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: management-deployment
+  namespace: beverage-namespace
+  labels:
+    app: management-deployment
+    role: beverage-management
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: management-deployment
+  template:
+    metadata:
+      labels:
+        app: management-deployment
+    spec:
+      containers:
+        - image: management:latest
+          name: management
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8090
+              protocol: TCP
+      restartPolicy: Always

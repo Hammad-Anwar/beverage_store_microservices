@@ -1,0 +1,48 @@
+version: '3.9'
+
+services:
+  management-service:
+    build: ./management
+    ports:
+        - "8090:9997"
+    depends_on:
+      - db-handler-service
+    networks:
+      - app-net
+
+  beverage-service:
+    build: ./beverage
+    ports:
+      - "8080:9998"
+    depends_on:
+      - db-handler-service
+    networks:
+      - app-net
+
+  db-handler-service:
+    build: ./db-handler
+    depends_on:
+      - mongodb-service
+    networks:
+      - db-net
+      - app-net
+
+  mongodb-service:
+    build: ./mongo
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - db-net
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
+      - MONGO_INITDB_DATABASE=${MONGO_INITDB_DATABASE}
+
+volumes:
+  mongo-data:
+
+networks:
+  app-net:
+    driver: bridge
+  db-net:
+    driver: bridge

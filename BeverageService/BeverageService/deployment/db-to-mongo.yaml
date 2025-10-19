@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-db-handler-to-mongodb
+spec:
+  podSelector:
+    matchLabels:
+      app: mongodb-service
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: db-handler-service
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-beverage-to-database
+spec:
+  podSelector:
+    matchLabels:
+      app: db-handler-service
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: beverage-service
+    - podSelector:
+        matchLabels:
+          app: management-service

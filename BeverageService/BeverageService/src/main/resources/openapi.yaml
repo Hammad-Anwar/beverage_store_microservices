@@ -1,0 +1,595 @@
+openapi: 3.1.1
+info:
+    title: Welcome to the Beverage Service API
+    version: 0.0.1
+
+servers:
+    - url: 'http://localhost:9999/v1'
+      description: Local server
+
+paths:
+    /beverages/bottles:
+        get:
+            summary: Get a list of beverages bottles
+            description: Returns a list of beverage bottles with their details.
+            tags:
+                - View Beverages
+            parameters:
+                - $ref: '#/components/parameters/MinPrice'
+                - $ref: '#/components/parameters/MaxPrice'
+                - $ref: '#/components/parameters/perPage'
+                - $ref: '#/components/parameters/page'
+
+            responses:
+                '200':
+                    description: A list of beverage bottles
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BottleList'
+                        application/xml:
+                            schema:
+                                $ref: '#/components/schemas/BottleList'
+    /beverages/crates:
+        get:
+            summary: Get a list of beverages crates
+            description: Returns a list of beverage crates with their details.
+            tags:
+                - View Beverages
+            parameters:
+                - $ref: '#/components/parameters/MinPrice'
+                - $ref: '#/components/parameters/MaxPrice'
+                - $ref: '#/components/parameters/perPage'
+                - $ref: '#/components/parameters/page'
+            responses:
+                '200':
+                    description: A list of beverage crates
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CrateList'
+                        application/xml:
+                            schema:
+                                $ref: '#/components/schemas/CrateList'
+
+    /beverages/orders:
+        get:
+            summary: Get all orders
+            description: Returns a list of all orders made by customers.
+            tags:
+                - View Beverages
+            parameters:
+                - $ref: '#/components/parameters/perPage'
+                - $ref: '#/components/parameters/page'
+            responses:
+                '200':
+                    description: A list of all orders
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: '#/components/schemas/Order'
+                        application/xml:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: '#/components/schemas/Order'
+
+    /beverages/order/{orderId}:
+        get:
+            summary: Get a specific order by ID
+            description: Returns the details of a specific order made by a customer.
+            tags:
+                - View Beverages
+            parameters:
+                - name: orderId
+                  in: path
+                  required: true
+                  schema:
+                      type: integer
+                  description: The ID of the order to retrieve.
+            responses:
+                '200':
+                    description: Details of the specified order
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Order'
+                        application/xml:
+                            schema:
+                                $ref: '#/components/schemas/Order'
+
+    /employee/beverages/bottles:
+
+        post:
+            summary: Add a new beverage bottle
+            description: Adds a new beverage bottle to the inventory.
+            tags:
+                - Employee
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Bottle'
+                    application/xml:
+                        schema:
+                            $ref: '#/components/schemas/Bottle'
+            responses:
+                '201':
+                    description: Beverage bottle created successfully
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Bottle'
+                        application/xml:
+                            schema:
+                                $ref: '#/components/schemas/Bottle'
+    /employee/beverages/bottles/{bottleId}:
+        put:
+            summary: Update a beverage bottle
+            description: Updates the details of an existing beverage bottle.
+            tags:
+                - Employee
+            parameters:
+                - name: bottleId
+                  in: path
+                  required: true
+                  schema:
+                      type: integer
+                  description: The ID of the bottle to update.
+
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Bottle'
+                    application/xml:
+                        schema:
+                            $ref: '#/components/schemas/Bottle'
+            responses:
+                '200':
+                    description: Beverage bottle updated successfully
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Bottle'
+                        application/xml:
+                            schema:
+                                $ref: '#/components/schemas/Bottle'
+
+    /employee/beverages/crates:
+        post:
+            summary: Add a new beverage crate
+            description: Adds a new beverage crate to the inventory.
+            tags:
+                - Employee
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateCrate'
+                    application/xml:
+                        schema:
+                            $ref: '#/components/schemas/CreateCrate'
+            responses:
+                '201':
+                    description: Beverage crate created successfully
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateCrate'
+                        application/xml:
+                            schema:
+                                $ref: '#/components/schemas/CreateCrate'
+
+    /employee/beverages/crates/{crateId}:
+        put:
+            summary: Update a beverage crate
+            description: Updates the details of an existing beverage crate.
+            tags:
+                - Employee
+            parameters:
+                - name: crateId
+                  in: path
+                  required: true
+                  schema:
+                      type: integer
+                  description: The ID of the crate to update.
+
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateCrate'
+                    application/xml:
+                        schema:
+                            $ref: '#/components/schemas/CreateCrate'
+            responses:
+                '200':
+                    description: Beverage crate updated successfully
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateCrate'
+                        application/xml:
+                            schema:
+                                $ref: '#/components/schemas/CreateCrate'
+
+    /employee/order/{orderId}:
+        put:
+            summary: Process an order
+            description: Marks an order as processed.
+            tags:
+                - Employee
+            parameters:
+                - name: orderId
+                  in: path
+                  required: true
+                  schema:
+                      type: integer
+                  description: The ID of the order to process.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                status:
+                                    type: string
+                                    enum: [PROCESSED, CANCELLED]
+                                    description: The new status of the order.
+
+            responses:
+                '204':
+                    description: Order processed successfully
+
+
+    /customer/order:
+        post:
+            summary: Place a new order
+            description: Allows customers to place a new order for beverages.
+            tags:
+                - Customer
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PlaceOrder'
+                    application/xml:
+                        schema:
+                            $ref: '#/components/schemas/PlaceOrder'
+            responses:
+                '201':
+                    description: Order placed successfully
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PlaceOrder'
+                        application/xml:
+                            schema:
+                                $ref: '#/components/schemas/Order'
+
+    /customer/order/{orderId}/:
+      put:
+        summary: Update an existing order
+        description: Allows customers to update an existing order.
+        tags:
+            - Customer
+        parameters:
+            - name: orderId
+              in: path
+              required: true
+              schema:
+                  type: integer
+              description: The ID of the order to update.
+        requestBody:
+            required: true
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/PlaceOrder'
+                application/xml:
+                    schema:
+                        $ref: '#/components/schemas/PlaceOrder'
+        responses:
+            '200':
+                description: Order updated successfully
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Order'
+                    application/xml:
+                        schema:
+                            $ref: '#/components/schemas/Order'
+
+    /customer/order/cancel/{orderId}:
+        patch:
+            summary: Cancel an order
+            description: Allows customers to cancel an existing order.
+            tags:
+                - Customer
+            parameters:
+                - name: orderId
+                  in: path
+                  required: true
+                  schema:
+                      type: integer
+                  description: The ID of the order to cancel.
+            responses:
+                '204':
+                    description: Order cancelled successfully
+
+components:
+    parameters:
+        MinPrice:
+            name: minPrice
+            in: query
+            required: false
+            schema:
+                type: integer
+            description: Filter by minimum price of the beverage bottles.
+
+        MaxPrice:
+            name: maxPrice
+            in: query
+            required: false
+            schema:
+                type: integer
+            description: Filter by maximum price of the beverage bottles.
+        perPage:
+            name: perPage
+            in: query
+            required: false
+            schema:
+                type: integer
+                default: 10
+            description: Number of items to return per page.
+        page:
+            name: page
+            in: query
+            required: false
+            schema:
+                type: integer
+                default: 1
+            description: Page number to return.
+
+    schemas:
+        BottleList:
+            type: object
+            xml:
+                name: bottles
+            properties:
+                bottles:
+                    type: array
+                    xml:
+                        wrapped: true
+                        name: bottle
+                    items:
+                        $ref: '#/components/schemas/Bottle'
+        CrateList:
+            type: object
+            xml:
+                name: crates
+            properties:
+                crates:
+                    type: array
+                    xml:
+                        wrapped: true
+                        name: crate
+                    items:
+                        $ref: '#/components/schemas/Crate'
+
+        Bottle:
+            type: object
+            xml:
+                name: Bottle
+
+            properties:
+                id:
+                    type: integer
+                    xml:
+                        name: id
+                name:
+                    type: string
+                    xml:
+                        name: name
+                volume:
+                    type: number
+                    format: double
+                    xml:
+                      name: volume
+                volumePercent:
+                    type: number
+                    format: double
+                    xml:
+                        name: volumePercent
+                price:
+                    type: number
+                    format: double
+                    xml:
+                        name: price
+                supplier:
+                    type: string
+                    xml:
+                      name: supplier
+                inStock:
+                    type: integer
+                    xml:
+                        name: inStock
+                alcoholic:
+                    type: boolean
+                    xml:
+                      name: alcoholic
+            example:
+                name: "Coca-Cola"
+                volume: 0.5
+                volumePercent: 0.2
+                price: 1.5
+                supplier: "Coca-Cola Company"
+                inStock: 100
+                isAlcoholic: false
+
+        Crate:
+            type: object
+            xml:
+                name: crate
+            properties:
+                id:
+                    type: integer
+                    xml:
+                      name: id
+                bottle:
+                    $ref: '#/components/schemas/Bottle'
+                noOfBottles:
+                    type: number
+                    format: double
+                    xml:
+                        name: noOfBottles
+                price:
+                    type: number
+                    format: double
+                    xml:
+                      name: price
+                inStock:
+                    type: integer
+                    xml:
+                        name: inStock
+
+            example:
+                id: 1
+                bottle:
+                    id: 1
+                    name: "Coca-Cola"
+                    volume: 0.5
+                    volumePercent: 0.2
+                    price: 1.5
+                    supplier: "Coca-Cola Company"
+                    inStock: 100
+                    isAlcoholic: false
+                noOfBottles: 6
+                price: 15.0
+                inStock: 50
+        CreateCrate:
+            type: object
+            xml:
+                name: CreateCrate
+            properties:
+                bottleId:
+                    type: integer
+                    xml:
+                        name: bottleId
+                noOfBottles:
+                    type: integer
+                    xml:
+                        name: noOfBottles
+            example:
+                bottleId: 1
+                noOfBottles: 6
+                price: 15.0
+                inStock: 50
+        items:
+            type: object
+            xml:
+                name: items
+            properties:
+                beverageId:
+                    type: integer
+                    xml:
+                        name: beverageId
+                type:
+                    type: string
+                    xml:
+                        name: type
+                name:
+                    type: string
+                    xml:
+                        name: name
+                supplier:
+                    type: string
+                    xml:
+                        name: supplier
+                quantity:
+                    type: integer
+                    xml:
+                        name: quantity
+                alcoholPercent:
+                    type: number
+                    format: double
+                    xml:
+                        name: alcoholPercent
+                noOfBottlesPerCrate:
+                    type: integer
+                    xml:
+                        name: noOfBottlesPerCrate
+            example:
+                beverageId: 1
+                type: "bottle"
+                name: "Coca-Cola"
+                supplier: "Coca-Cola Company"
+                quantity: 2
+                alcoholPercent: 0.0
+                noOfBottlesPerCrate: 6
+
+
+        Order:
+            type: object
+            xml:
+                name: order
+            properties:
+                id:
+                    type: integer
+                    xml:
+                        name: id
+                items:
+                    type: array
+                    xml:
+                        wrapped: true
+                        name: item
+                    items:
+                        $ref: '#/components/schemas/items'
+                total:
+                    type: num
+                    format: double
+                    xml:
+                        name: total
+                status:
+                    type: string
+                    xml:
+                        name: status
+            example:
+                id: 1
+                items:
+                    - beverageId: 1
+                      type: "bottle"
+                      name: "Coca-Cola"
+                      supplier: "Coca-Cola Company"
+                      quantity: 2
+                      alcoholPercent: 0.0
+                      noOfBottlesPerCrate: 6
+                total: 3.0
+                status: "SUBMITTED"
+
+        PlaceOrder:
+            type: object
+            xml:
+                name: PlaceOrder
+            properties:
+                items:
+                    type: array
+                    xml:
+                        wrapped: true
+                        name: item
+            example:
+                items:
+                    - beverageId: 1
+                      quantity: 2
+                      type: "bottle"
+
+

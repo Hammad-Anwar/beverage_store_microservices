@@ -1,0 +1,18 @@
+meta {
+  name: GET Crates
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:9999/v1/beverages/crates
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~minPrice: 
+  ~maxPrice: 50
+  ~perPage: 3
+  ~page: 2
+}

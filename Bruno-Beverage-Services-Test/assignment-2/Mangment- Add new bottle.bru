@@ -1,0 +1,23 @@
+meta {
+  name: Mangment: Add new bottle
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8090/v1/beverages/bottles
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+        "isAlcoholic": true,
+        "inStock": 17,
+        "name": "hammad new",
+        "price": 0.92,
+        "supplier": "Mahr",
+        "volume": 0.7,
+        "volumePercent": 4.9
+    }
+}

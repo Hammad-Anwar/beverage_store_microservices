@@ -1,0 +1,18 @@
+meta {
+  name: GET Bottles
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:9999/v1/beverages/bottles
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~maxPrice: 4
+  ~minPrice: 1
+  ~perPage: 2
+  ~page: 2
+}

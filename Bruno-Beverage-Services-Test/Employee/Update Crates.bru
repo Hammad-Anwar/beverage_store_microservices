@@ -1,0 +1,20 @@
+meta {
+  name: Update Crates
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:9999/v1/employee/beverages/crates/4
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "bottleId": 2,
+    "noOfBottles": 1,
+    "price": 15.5,
+    "inStock": 10
+  }
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Update the order
+  type: http
+  seq: 5
+}
+
+put {
+  url: http://localhost:9999/v1/customer/order/4
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "items": [
+      {
+        "beverageId": 5,
+        "quantity": 1,
+        "type": "bottle"
+      }
+    ]
+  }
+}

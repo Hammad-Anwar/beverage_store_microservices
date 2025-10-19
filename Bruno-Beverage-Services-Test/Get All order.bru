@@ -1,0 +1,16 @@
+meta {
+  name: Get All order
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:9999/v1/beverages/orders
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~perPage: 2
+  ~page: 1
+}

@@ -1,0 +1,11 @@
+meta {
+  name: Mangment: Get beverages
+  type: http
+  seq: 6
+}
+
+get {
+  url: http://localhost:8090/v1/beverages/bottles/1
+  body: json
+  auth: inherit
+}

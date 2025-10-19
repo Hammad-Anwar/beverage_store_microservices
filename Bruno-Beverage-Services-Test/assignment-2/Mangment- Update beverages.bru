@@ -1,0 +1,23 @@
+meta {
+  name: Mangment: Update beverages
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8090/v1/beverages/bottles/17
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "alcoholic": true,
+      "inStock": 18,
+      "name": "Hammad",
+      "price": 1.92,
+      "supplier": "Mahr",
+      "volume": 0.7,
+      "volumePercent": 4.9
+    }
+}

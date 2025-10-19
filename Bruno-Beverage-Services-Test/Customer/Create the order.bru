@@ -1,0 +1,28 @@
+meta {
+  name: Create the order
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:9999/v1/customer/order
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "items": [
+      {
+        "beverageId": 4,
+        "quantity": 3,
+        "type": "bottle"
+      },
+      {
+        "beverageId": 2,
+        "quantity": 2,
+        "type": "crate"
+      }
+    ]
+  }
+}
